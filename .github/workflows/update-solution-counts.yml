@@ -1,4 +1,4 @@
-name: Update solution counts
+name: Update problem counts
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
         with:
           ref: main
 
-      - name: Recalculate solution counts
+      - name: Recalculate problem counts
         shell: bash
         run: |
           python - <<'PY'
@@ -31,35 +31,27 @@ jobs:
 
           for difficulty in difficulties:
               root = Path(f"Difficulty: {difficulty}")
-              problem_folders = set()
-
               if root.exists():
-                  for source in root.rglob("*.cpp"):
-                      if not source.is_file():
-                          continue
-
-                      relative_path = source.relative_to(root)
-                      if len(relative_path.parts) > 1:
-                          problem_folders.add(relative_path.parts[0])
-                      else:
-                          problem_folders.add(source.stem)
-
-              counts[difficulty] = len(problem_folders)
+                  counts[difficulty] = sum(
+                      1 for entry in root.iterdir() if entry.is_dir()
+                  )
+              else:
+                  counts[difficulty] = 0
 
           total = sum(counts.values())
 
           badge = (
-              f'<img src="https://img.shields.io/badge/Solutions-{total}-6C5CE7'
-              f'?style=for-the-badge" alt="{total} solutions" />'
+              f'<img src="https://img.shields.io/badge/Problems-{total}-6C5CE7'
+              f'?style=for-the-badge" alt="{total} problems" />'
           )
 
           rows = [
               "| Difficulty | Problems | Browse |",
               "|:--|--:|:--|",
-              f'| Basic | {counts["Basic"]} | [View Basic solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |',
-              f'| Easy | {counts["Easy"]} | [View Easy solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |',
-              f'| Medium | {counts["Medium"]} | [View Medium solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |',
-              f'| Hard | {counts["Hard"]} | [View Hard solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |',
+              f'| Basic | {counts["Basic"]} | [View Basic problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |',
+              f'| Easy | {counts["Easy"]} | [View Easy problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |',
+              f'| Medium | {counts["Medium"]} | [View Medium problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |',
+              f'| Hard | {counts["Hard"]} | [View Hard problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |',
               f'| **Total** | **{total}** | **Across all difficulty levels** |',
           ]
 
@@ -99,7 +91,7 @@ jobs:
           )
 
           readme_path.write_text(readme, encoding="utf-8")
-          print("Updated solution counts:", counts, "Total:", total)
+          print("Updated problem counts:", counts, "Total:", total)
           PY
 
       - name: Commit updated README
@@ -108,10 +100,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git diff --quiet -- README.md; then
-            echo "Solution counts are already up to date."
+            echo "Problem counts are already up to date."
             exit 0
           fi
 
           git add README.md
-          git commit -m "chore: update solution counts"
+          git commit -m "chore: update problem counts"
           git push origin HEAD:main
