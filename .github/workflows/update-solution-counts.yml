@@ -1,0 +1,116 @@
+name: Update solution counts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Difficulty: **"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Recalculate solution counts
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          difficulties = ["Basic", "Easy", "Medium", "Hard"]
+          counts = {}
+
+          for difficulty in difficulties:
+              root = Path(f"Difficulty: {difficulty}")
+              problem_folders = set()
+
+              if root.exists():
+                  for source in root.rglob("*.cpp"):
+                      if not source.is_file():
+                          continue
+
+                      relative_path = source.relative_to(root)
+                      if len(relative_path.parts) > 1:
+                          problem_folders.add(relative_path.parts[0])
+                      else:
+                          problem_folders.add(source.stem)
+
+              counts[difficulty] = len(problem_folders)
+
+          total = sum(counts.values())
+
+          badge = (
+              f'<img src="https://img.shields.io/badge/Solutions-{total}-6C5CE7'
+              f'?style=for-the-badge" alt="{total} solutions" />'
+          )
+
+          rows = [
+              "| Difficulty | Problems | Browse |",
+              "|:--|--:|:--|",
+              f'| Basic | {counts["Basic"]} | [View Basic solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |',
+              f'| Easy | {counts["Easy"]} | [View Easy solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |',
+              f'| Medium | {counts["Medium"]} | [View Medium solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |',
+              f'| Hard | {counts["Hard"]} | [View Hard solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |',
+              f'| **Total** | **{total}** | **Across all difficulty levels** |',
+          ]
+
+          readme_path = Path("README.md")
+          readme = readme_path.read_text(encoding="utf-8")
+
+          def replace_block(content, start_marker, end_marker, replacement):
+              start = content.find(start_marker)
+              end = content.find(end_marker)
+
+              if start == -1 or end == -1 or end < start:
+                  raise RuntimeError(
+                      f"README markers not found: {start_marker}, {end_marker}"
+                  )
+
+              content_start = start + len(start_marker)
+              return (
+                  content[:content_start]
+                  + "\\n"
+                  + replacement
+                  + "\\n"
+                  + content[end:]
+              )
+
+          readme = replace_block(
+              readme,
+              "<!-- SOLUTION_COUNT_BADGE_START -->",
+              "<!-- SOLUTION_COUNT_BADGE_END -->",
+              badge,
+          )
+          readme = replace_block(
+              readme,
+              "<!-- SOLUTION_STATS_START -->",
+              "<!-- SOLUTION_STATS_END -->",
+              "\\n".join(rows),
+          )
+
+          readme_path.write_text(readme, encoding="utf-8")
+          print("Updated solution counts:", counts, "Total:", total)
+          PY
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet -- README.md; then
+            echo "Solution counts are already up to date."
+            exit 0
+          fi
+
+          git add README.md
+          git commit -m "chore: update solution counts"
+          git push origin HEAD:main
