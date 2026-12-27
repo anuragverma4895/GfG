@@ -11,7 +11,9 @@
     <img src="https://img.shields.io/badge/Platform-GeeksforGeeks-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white" alt="GeeksforGeeks" />
   </a>
   <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Solutions-43-6C5CE7?style=for-the-badge" alt="43 C++ solutions" />
+  <!-- SOLUTION_COUNT_BADGE_START -->
+  <img src="https://img.shields.io/badge/Solutions-43-6C5CE7?style=for-the-badge" alt="43 solutions" />
+  <!-- SOLUTION_COUNT_BADGE_END -->
   <img src="https://img.shields.io/badge/Organization-By%20Difficulty-34495E?style=for-the-badge" alt="Organized by difficulty" />
 </p>
 
@@ -27,13 +29,19 @@ The collection is updated as I solve more problems.
 
 ## Repository Overview
 
-| Difficulty | C++ Solutions | Browse |
+The counts below are generated automatically from the solution folders. Whenever new problem solutions are pushed to a difficulty folder, GitHub Actions recalculates the numbers and updates this section and the solution badge.
+
+<!-- SOLUTION_STATS_START -->
+| Difficulty | Problems | Browse |
 |:--|--:|:--|
-| Basic | 5 | [View Basic solutions](<Difficulty: Basic/>) |
-| Easy | 17 | [View Easy solutions](<Difficulty: Easy/>) |
-| Medium | 17 | [View Medium solutions](<Difficulty: Medium/>) |
-| Hard | 4 | [View Hard solutions](<Difficulty: Hard/>) |
-| **Total** | **43** | **Across 4 difficulty levels** |
+| Basic | 5 | [View Basic solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |
+| Easy | 17 | [View Easy solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |
+| Medium | 17 | [View Medium solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |
+| Hard | 4 | [View Hard solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |
+| **Total** | **43** | **Across all difficulty levels** |
+<!-- SOLUTION_STATS_END -->
+
+**Counting rule:** A problem is counted once when its difficulty folder contains at least one `.cpp` file. Multiple C++ files inside the same problem folder do not inflate the count.
 
 ## Topics Covered
 
@@ -104,9 +112,9 @@ You can also use the directory structure to revise a particular difficulty level
 
 > **Note:** Several submissions use the GeeksforGeeks judge format rather than a standalone C++ program. To compile them locally, you may need the appropriate headers and a driver code.
 
-## Progress and Updates
+## Automatic Progress Tracking
 
-This repository represents an ongoing DSA practice journey. New solutions may be added over time, and the difficulty-wise structure will be maintained as the collection grows.
+The workflow in [`.github/workflows/update-solution-counts.yml`](https://github.com/anuragverma4895/GfG/blob/main/.github/workflows/update-solution-counts.yml) runs whenever changes are pushed under a difficulty folder. It counts problem folders containing C++ solution files and commits updated statistics to this README. It can also be run manually from the **Actions** tab.
 
 ## Suggestions
 
