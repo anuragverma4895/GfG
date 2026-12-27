@@ -76,11 +76,12 @@ jobs:
                   )
 
               content_start = start + len(start_marker)
+              newline = chr(10)
               return (
                   content[:content_start]
-                  + "\\n"
+                  + newline
                   + replacement
-                  + "\\n"
+                  + newline
                   + content[end:]
               )
 
@@ -94,7 +95,7 @@ jobs:
               readme,
               "<!-- SOLUTION_STATS_START -->",
               "<!-- SOLUTION_STATS_END -->",
-              "\\n".join(rows),
+              chr(10).join(rows),
           )
 
           readme_path.write_text(readme, encoding="utf-8")
