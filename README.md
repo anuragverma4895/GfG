@@ -12,8 +12,8 @@
   </a>
   <img src="https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
   <!-- SOLUTION_COUNT_BADGE_START -->
-  <img src="https://img.shields.io/badge/Problems-49-6C5CE7?style=for-the-badge" alt="49 problems" />
-  <!-- SOLUTION_COUNT_BADGE_END -->
+<img src="https://img.shields.io/badge/Problems-50-6C5CE7?style=for-the-badge" alt="50 problems" />
+<!-- SOLUTION_COUNT_BADGE_END -->
   <img src="https://img.shields.io/badge/Organization-By%20Difficulty-34495E?style=for-the-badge" alt="Organized by difficulty" />
 </p>
 
@@ -34,11 +34,11 @@ The counts below are generated automatically from the solution folders. Whenever
 <!-- SOLUTION_STATS_START -->
 | Difficulty | Problems | Browse |
 |:--|--:|:--|
-| Basic | 5 | [View Basic solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |
-| Easy | 18 | [View Easy solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |
-| Medium | 20 | [View Medium solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |
-| Hard | 6 | [View Hard solutions](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |
-| **Total** | **49** | **Across all difficulty levels** |
+| Basic | 5 | [View Basic problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Basic) |
+| Easy | 18 | [View Easy problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Easy) |
+| Medium | 21 | [View Medium problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Medium) |
+| Hard | 6 | [View Hard problems](https://github.com/anuragverma4895/GfG/tree/main/Difficulty%3A%20Hard) |
+| **Total** | **50** | **Across all difficulty levels** |
 <!-- SOLUTION_STATS_END -->
 
 **Counting rule:** Each direct problem folder under a difficulty directory is counted once. Adding more files to an existing problem folder does not increase the count.
